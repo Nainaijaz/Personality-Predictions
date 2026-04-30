@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Personality Prediction System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root{
+      --bg:#020617;
+      --card:#0f172a;
+      --accent:#38bdf8;
+      --text:#e5e7eb;
+      --muted:#94a3b8;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Segoe UI, Tahoma, sans-serif;
+      background:linear-gradient(135deg,#020617,#020617);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+    .container{
+      width:95%;
+      max-width:900px;
+      background:var(--card);
+      padding:25px;
+      border-radius:20px;
+      box-shadow:0 20px 40px rgba(0,0,0,.6);
+    }
+
+    h1,h2{text-align:center;color:var(--accent)}
+    p.subtitle{text-align:center;color:var(--muted);margin-bottom:20px}
+    input,button{
+      width:100%;
+      padding:12px;
+      margin-top:10px;
+      border-radius:10px;
+      border:none;
+      outline:none;
+      font-size:15px;
+    }
+    input{
+      background:#020617;
+      color:var(--text);
+      border:1px solid #1e293b;
+    }
+    button{
+      background:var(--accent);
+      color:#020617;
+      font-weight:bold;
+      cursor:pointer;
+      transition:.3s;
+    }
+    button:hover{
+      box-shadow:0 0 20px rgba(56,189,248,.6);
+      transform:scale(1.02);
+    }
+    .hidden{display:none}
+    .question{margin:20px 0}
+    .options label{
+      display:block;
+      background:#020617;
+      padding:10px;
+      border-radius:10px;
+      margin-bottom:8px;
+      cursor:pointer;
+    }
+    .options label:hover{background:rgba(56,189,248,.15)}
+    .result{
+      background:#020617;
+      padding:20px;
+      border-radius:15px;
+      margin-top:20px;
+      animation:fade .7s ease;
+    }
+    .traits{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:15px;
+      margin-top:15px;
+    }
+    .trait{
+      background:#020617;
+      padding:15px;
+      border-radius:12px;
+      text-align:center;
+    }
+    .bar{height:8px;background:#1e293b;border-radius:10px;margin-top:8px}
+    .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#22d3ee);border-radius:10px}
+    footer{text-align:center;color:var(--muted);font-size:13px;margin-top:15px}
+    @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+<div class="container">
+  <div id="register">
+  <h1>Personality Prediction System</h1>
+  <p class="subtitle">Register to discover your personality traits</p>
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="registerUser()">Register & Continue</button>
+  </div>
+  <div id="quiz" class="hidden">
+    <h2 id="welcome"></h2>
+    <p class="subtitle">Answer honestly for best prediction</p>
+
+    <div class="question">
+      <p>1. In a team, you usually:</p>
+      <div class="options">
+        <label><input type="radio" name="q1" value="3"> Lead the group</label>
+        <label><input type="radio" name="q1" value="2"> Support others</label>
+        <label><input type="radio" name="q1" value="1"> Work independently</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>2. How do you react to pressure?</p>
+      <div class="options">
+        <label><input type="radio" name="q2" value="3"> Stay calm</label>
+        <label><input type="radio" name="q2" value="2"> Ask for help</label>
+        <label><input type="radio" name="q2" value="1"> Get stressed</label>
+      </div>
+    </div>
+    <div class="question">
+      <p>3. Your daily routine is:</p>
+      <div class="options">
+        <label><input type="radio" name="q3" value="3"> Well organized</label>
+        <label><input type="radio" name="q3" value="2"> Balanced</label>
+        <label><input type="radio" name="q3" value="1"> Flexible</label>
+      </div>
+    </div>
+    <div class="question">
+      <p>4. Decision making is based on:</p>
+      <div class="options">
+        <label><input type="radio" name="q4" value="3"> Logic</label>
+        <label><input type="radio" name="q4" value="2"> Logic & emotions</label>
+        <label><input type="radio" name="q4" value="1"> Emotions</label>
+      </div>
+    </div>
+    <button onclick="predict()">Predict Personality</button>
+  </div>
+  <div id="result" class="hidden">
+    <h2>Your Personality Result</h2>
+    <p id="summary"></p>
+    <div class="traits">
+      <div class="trait">Confidence<div class="bar"><span id="t1"></span></div></div>
+      <div class="trait">Stability<div class="bar"><span id="t2"></span></div></div>
+      <div class="trait">Discipline<div class="bar"><span id="t3"></span></div></div>
+      <div class="trait">Decision Making<div class="bar"><span id="t4"></span></div></div>
+    </div>
+  </div>
+<br> Unique Feature+Registration+<br>
+    HTML • CSS • JavaScript
+  </footer>
+</div>
+<script>
+  function registerUser(){
+    let name=document.getElementById('name').value;
+    let email=document.getElementById('email').value;
+    let pass=document.getElementById('password').value;
+    if(name==''||email==''||pass==''){
+      alert('Please fill all fields');
+      return;
+    }
+    document.getElementById('register').classList.add('hidden');
+    document.getElementById('quiz').classList.remove('hidden');
+    document.getElementById('welcome').innerText='Welcome, '+name;
+  }
+  function predict(){
+    let total=0;
+    for(let i=1;i<=4;i++){
+      let ans=document.querySelector(`input[name=q${i}]:checked`);
+      if(!ans){alert('Answer all questions');return;}
+      total+=parseInt(ans.value);
+    }
+    let percent=Math.round((total/12)*100);
+    let summary=document.getElementById('summary');
+    if(percent>=75) summary.innerText='You are confident, logical, and a natural leader.';
+    else if(percent>=50) summary.innerText='You are balanced, adaptable, and emotionally intelligent.';
+    else summary.innerText='You are creative, emotional, and freedom-loving.';
+    document.getElementById('quiz').classList.add('hidden');
+    document.getElementById('result').classList.remove('hidden');
+    document.getElementById('t1').style.width=percent+'%';
+    document.getElementById('t2').style.width=(percent-10)+'%';
+    document.getElementById('t3').style.width=(percent-5)+'%';
+    document.getElementById('t4').style.width=percent+'%';
+  }
+</script>
+</body>
+</html>
